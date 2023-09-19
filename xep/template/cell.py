@@ -1,9 +1,11 @@
-from openpyxl.formula.translate import Translator
-from openpyxl.cell import MergedCell
-import re
 import copy
+import re
 
-from . format import python_formatter
+from openpyxl.cell import MergedCell
+from openpyxl.formula.translate import Translator
+
+from .format import python_formatter
+
 
 class CellTemplate:
     RE_VARIABLE = re.compile(r"^{(?P<var_name>[\w.]+)}$")

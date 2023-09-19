@@ -41,11 +41,11 @@ class WorksheetTemplate:
     def _parse_annotation(self, text):
         if text.split(
                 "\n", 1
-                )[0].strip(
-                    "# \t"
-                ).startswith(
-                    "template-annotation"
-                ):
+        )[0].strip(
+            "# \t"
+        ).startswith(
+            "template-annotation"
+        ):
 
             return yaml.load(text, Loader=yaml.SafeLoader)
         else:

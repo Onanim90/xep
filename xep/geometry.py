@@ -113,40 +113,6 @@ class GeometryBlock:
             down=extra_size
         )
 
-    def _insert(self, cell_range, displace_to=None):
-
-        if displace_to == "bottom":
-            extra_size = cell_range.size["rows"]
-        elif displace_to == "right":
-            extra_size = cell_range.size["columns"]
-        else:
-            raise ValueError()
-
-        static_axis_min = self.min_col
-        static_axis_max = self.max_col
-        ext_axis_min = self.min_row
-        ext_axis_max = self.max_row
-
-        insert_pos_ext_axis = cell_range.min_row
-        insert_ext_axis_max = cell_range.max_row
-
-        if insert_pos_ext_axis > ext_axis_max:
-
-            # TODO: extend to other size if necessary
-            # TODO: new cr not at top of left side against current block
-
-            range_to_move = CellRange(
-                min_col=static_axis_min,
-                min_row=insert_pos_ext_axis,
-                max_col=static_axis_max,
-                max_row=ext_axis_max
-            )
-        else:
-            range_to_move = None
-
-        extra_size = (ext_axis_max - insert_pos_ext_axis) - \
-                     (ext_axis_max - insert_ext_axis_max)
-
     def insert_new_cells(self, cell_range):
         """
 
@@ -223,14 +189,8 @@ class GeometryBlock:
 
         for i in range(self._worksheet.max_row, cell_range.min_row, -1):
             new_idx = i + row_shift
-            self._worksheet.row_dimensions[new_idx] = \
-            self._worksheet.row_dimensions[i]
-            self._worksheet.row_dimensions[i] = RowDimension(
-                self._worksheet)
-
-
-
-
+            self._worksheet.row_dimensions[new_idx] = self._worksheet.row_dimensions[i]
+            self._worksheet.row_dimensions[i] = RowDimension(self._worksheet)
 
     def insert(self, block):
         self.insert_new_cells(block.cell_range)
@@ -255,22 +215,3 @@ class GeometryBlock:
             child.project(shift_rows, shift_cols, parent=new_block)
 
         return new_block
-
-#     def apply(self, v, f):
-#         from openpyxl.styles import PatternFill, Border, Side
-#         rows = self._worksheet.iter_rows(
-#             min_row=self._range.min_row,
-#             min_col=self._range.min_col,
-#             max_row=self._range.max_row,
-#             max_col=self._range.max_col
-#         )
-#
-#         thin = Side(border_style="thin", color="b2b2b2")
-#
-#         for r in rows:
-#             for c in r:
-#                 if not any(c.coordinate in e._range for e in self._children):
-#                     # c.value = v
-#                     c.fill = PatternFill(fgColor=f, fill_type="solid")
-#                     c.border = Border(top=thin, left=thin, right=thin, bottom=thin)
-

@@ -1,5 +1,4 @@
 from .block import Block
-import copy
 
 
 class Table(Block):
@@ -32,4 +31,3 @@ class Table(Block):
                 block = original.project(shift_rows=shift)
                 table_rows.add_child(block)
                 block.apply_template(item)
-
