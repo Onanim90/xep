@@ -10,6 +10,11 @@ setup(
     author="Pavel Ilyin",
     author_email="azunya.90@gmail.com",
     install_requires=[
-            "openpyxl",
+        "openpyxl",
     ],
+    classifiers=[
+        "Programming Language :: Python :: 3",
+        "License :: OSI Approved :: MIT License",
+        "Operating System :: OS Independent",
+    ]
 )
