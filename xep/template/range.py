@@ -1,4 +1,5 @@
 import copy
+from typing import Optional
 
 from openpyxl.worksheet.cell_range import CellRange
 from openpyxl.worksheet.worksheet import Worksheet
@@ -7,7 +8,7 @@ from .cell import CellTemplate, FakeCell
 
 
 class RangeTemplate:
-    def __init__(self, worksheet: Worksheet, cell_range: CellRange, excludes: list[CellRange] | None = None):
+    def __init__(self, worksheet: Worksheet, cell_range: CellRange, excludes: Optional[list[CellRange]] = None):
         excludes = list(excludes) if excludes is not None else list()
 
         self._cell_templates = list()
